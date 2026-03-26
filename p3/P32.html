@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELYTRA - Luxe Automobile</title>
+    <style>
+        :root {
+            --noir: #1a1a1a;
+            --or: #d4af37;
+            --blanc: #ffffff;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            color: var(--noir);
+        }
+        header {
+            background: var(--blanc);
+            padding: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logo img {
+            height: 40px;
+        }
+        .nav-links a {
+            margin-left: 1.5rem;
+            color: var(--noir);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .nav-links a:hover {
+            color: var(--or);
+        }
+        .hero {
+            height: 70vh;
+            background: url('assets/hero.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            margin-top: 60px;
+        }
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            color: var(--blanc);
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--or);
+            color: var(--blanc);
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 1rem;
+        }
+        .about {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .about h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .cars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .car-card {
+            background: var(--blanc);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .car-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .car-info {
+            padding: 1rem;
+        }
+        footer {
+            background: var(--noir);
+            color: var(--blanc);
+            padding: 2rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="assets/logo.png" alt="ELYTRA">
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Login</a>
+                <a href="presentation.html" class="active">Présentation</a>
+                <a href="collection.html">Collection</a>
+                <a href="paiement.html">Réservation</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>ELYTRA</h1>
+            <p>Location de voitures de luxe exceptionnelles</p>
+            <a href="collection.html" class="btn">Découvrir</a>
+        </div>
+    </section>
+
+    <section class="about">
+        <h2>Notre Philosophie</h2>
+        <p>ELYTRA incarne l'excellence automobile avec une sélection rigoureuse des véhicules les plus prestigieux. Notre engagement: vous offrir une expérience unique alliant performance, élégance et service irréprochable.</p>
+        
+        <div class="cars">
+            <div class="car-card">
+                <img src="assets/car1.jpg" alt="Mercedes S-Class">
+                <div class="car-info">
+                    <h3>Mercedes S-Class</h3>
+                    <p>Le summum du luxe automobile allemand.</p>
+                </div>
+            </div>
+            <div class="car-card">
+                <img src="assets/car2.jpg" alt="Range Rover">
+                <div class="car-info">
+                    <h3>Range Rover</h3>
+                    <p>L'SUV de luxe par excellence.</p>
+                </div>
+            </div>
+            <div class="car-card">
+                <img src="assets/car3.jpg" alt="Porsche 911">
+                <div class="car-info">
+                    <h3>Porsche 911</h3>
+                    <p>Légendaire sportive au design intemporel.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 ELYTRA. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>

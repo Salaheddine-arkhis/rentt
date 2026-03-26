@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Produit Voiture</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .product-page {
+            display: flex;
+            flex-wrap: wrap;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .product-gallery {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .thumbnail-container {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .thumbnail {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .thumbnail:hover {
+            border-color: #007bff;
+        }
+        
+        .product-info {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+        }
+        
+        .product-title {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+        
+        .product-brand {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .product-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e63946;
+            margin: 20px 0;
+        }
+        
+        .product-description {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .product-features {
+            margin: 30px 0;
+        }
+        
+        .feature-list {
+            list-style-type: none;
+        }
+        
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+        }
+        
+        .feature-name {
+            font-weight: bold;
+            min-width: 150px;
+        }
+        
+        .add-to-cart {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #0056b3;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .quantity-btn {
+            background-color: #eee;
+            border: none;
+            width: 30px;
+            height: 30px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .quantity-input {
+            width: 50px;
+            height: 30px;
+            text-align: center;
+            margin: 0 5px;
+            border: 1px solid #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            .product-page {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="product-page">
+            <div class="product-gallery">
+                <img id="mainImage" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHjIbYpkLepAPPd8xp6JAvG3TbpaYpLMFVkA&s" alt="Voiture" class="main-image">
+             
+            </div>
+            
+            <div class="product-info">
+                <h1 class="product-title">Audi A5 Sportback</h1>
+                <p class="product-brand">Audi</p>
+                
+                <div class="product-price"> 150€</div>
+                
+                <p class="product-description">
+                    La Audi A5 Sportback allie performance, sécurité et technologie dans une berline puissante élégante. 
+                    Avec une autonomie impressionnante et une accélération rapide, c'est l'avenir de la conduite.
+                </p>
+                
+                <div class="product-features">
+                    <h3>Caractéristiques principales</h3>
+                    <ul class="feature-list">
+                        <li>
+                            <span class="feature-name">Moteur:</span>
+                            <span class="feature-value">Thermique</span>
+                        </li>
+                        <li>
+                            <span class="feature-name">Puissance:</span>
+                            <span class="feature-value">261 chevaux</span>
+                        </li>
+                        <li>
+                            <span class="feature-name">Autonomie:</span>
+                            <span class="feature-value">547 km (WLTP)</span>
+                        </li>
+                        <li>
+                            <span class="feature-name">Accélération (0-100):</span>
+                            <span class="feature-value">4.7 secondes</span>
+                        </li>
+                        <li>
+                            <span class="feature-name">Vitesse max:</span>
+                            <span class="feature-value">260 km/h</span>
+                        </li>
+                      
+                        <li>
+                            <span class="feature-name">Portes:</span>
+                            <span class="feature-value">4</span>
+                        </li>
+                        <li>
+                            <span class="feature-name">Sièges:</span>
+                            <span class="feature-value">5</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="quantity-selector">
+                    <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                    <input type="number" class="quantity-input" value="1" min="1" id="quantity">
+                    <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                </div>
+                
+                <a href="C:\Users\swayl\OneDrive\Desktop\p3\cash.html" class="add-to-cart" >Ajouter au panier</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function changeImage(element) {
+            document.getElementById('mainImage').src = element.src;
+        }
+        
+        function increaseQuantity() {
+            const quantityInput = document.getElementById('quantity');
+            quantityInput.value = parseInt(quantityInput.value) + 1;
+        }
+        
+        function decreaseQuantity() {
+            const quantityInput = document.getElementById('quantity');
+            if (parseInt(quantityInput.value) > 1) {
+                quantityInput.value = parseInt(quantityInput.value) - 1;
+            }
+        }
+        
+        function addToCart() {
+            const quantity = document.getElementById('quantity').value;
+            alert(`Vous avez ajouté ${quantity} Tesla Model 3 à votre panier!`);
+            // Ici, vous pourriez ajouter le code pour vraiment ajouter au panier
+        }
+    </script>
+</body>
+</html>

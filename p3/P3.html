@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Produit Voiture</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .product-page {
+            display: flex;
+            flex-wrap: wrap;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .product-gallery {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .thumbnail-container {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .thumbnail {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .thumbnail:hover {
+            border-color: #007bff;
+        }
+        
+        .product-info {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+        }
+        
+        .product-title {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+        
+        .product-brand {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .product-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e63946;
+            margin: 20px 0;
+        }
+        
+        .product-description {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .product-features {
+            margin: 30px 0;
+        }
+        
+        .feature-list {
+            list-style-type: none;
+        }
+        
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+        }
+        
+        .feature-name {
+            font-weight: bold;
+            min-width: 150px;
+        }
+        
+        .add-to-cart {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #0056b3;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .quantity-btn {
+            background-color: #eee;
+            border: none;
+            width: 30px;
+            height: 30px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .quantity-input {
+            width: 50px;
+            height: 30px;
+            text-align: center;
+            margin: 0 5px;
+            border: 1px solid #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            .product-page {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="product-page">
+            <div class="product-gallery">
+                <img id="mainImage" src="data:image/jpeg;base64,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" alt="Voiture" class="main-image">
+             
+            </div>
+            
+            <div class="product-info">
+                <h1 class="product-title">Tesla Model 3</h1>
+                <p class="product-brand">Tesla</p>
+                
+                <div class="product-price"> 160€</div>
+                
+                <p class="product-description">
+                    La Tesla Model 3 allie performance, sécurité et technologie dans une berline électrique élégante. 
+                    Avec une autonomie impressionnante et une accélération rapide, c'est l'avenir de la conduite.
+                </p>
+                
+                <div class="product-features">
+                    <h3>Caractéristiques principales</h3>
+                    <ul class="feature-list">
+                        <li>
+                            <span class="feature-name">Moteur:</span>
+                            <span class="feature-value">Électrique - Dual Motor</span>
+                        </li>
+                        <li>
+                            <span class="feature-name">Puissance:</span>
+                            <span class="feature-value">346 chevaux</span>
+                        </li>
+                        <li>
+                            <span class="feature-name">Autonomie:</span>
+                            <span class="feature-value">547 km (WLTP)</span>
+                        </li>
+                        <li>
+                            <span class="feature-name">Accélération (0-100):</span>
+                            <span class="feature-value">4.4 secondes</span>
+                        </li>
+                        <li>
+                            <span class="feature-name">Vitesse max:</span>
+                            <span class="feature-value">233 km/h</span>
+                        </li>
+                        <li>
+                            <span class="feature-name">Capacité batterie:</span>
+                            <span class="feature-value">75 kWh</span>
+                        </li>
+                        <li>
+                            <span class="feature-name">Portes:</span>
+                            <span class="feature-value">4</span>
+                        </li>
+                        <li>
+                            <span class="feature-name">Sièges:</span>
+                            <span class="feature-value">5</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="quantity-selector">
+                    <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                    <input type="number" class="quantity-input" value="1" min="1" id="quantity">
+                    <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                </div>
+                <a href="C:\Users\swayl\OneDrive\Desktop\p3\cash.html" class="add-to-cart" >Ajouter au panier</a>
+                
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function changeImage(element) {
+            document.getElementById('mainImage').src = element.src;
+        }
+        
+        function increaseQuantity() {
+            const quantityInput = document.getElementById('quantity');
+            quantityInput.value = parseInt(quantityInput.value) + 1;
+        }
+        
+        function decreaseQuantity() {
+            const quantityInput = document.getElementById('quantity');
+            if (parseInt(quantityInput.value) > 1) {
+                quantityInput.value = parseInt(quantityInput.value) - 1;
+            }
+        }
+        
+        function addToCart() {
+            const quantity = document.getElementById('quantity').value;
+            alert(`Vous avez ajouté ${quantity} Tesla Model 3 à votre panier!`);
+            // Ici, vous pourriez ajouter le code pour vraiment ajouter au panier
+        }
+    </script>
+</body>
+</html>
